@@ -19,4 +19,5 @@ plan="$(curl -fsS -X POST "${BASE}/api/plan")"
 grep -q '"go"' <<<"$plan"
 grep -q '"launch_base_id"[[:space:]]*:[[:space:]]*"OEPS"' <<<"$plan"
 
-python3 -m pytest -q
+[[ -x .venv/bin/python ]] || { echo "smoke: missing .venv (run start.sh first)" >&2; exit 1; }
+.venv/bin/python -m pytest -q
