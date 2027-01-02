@@ -10,6 +10,7 @@ Feature: o-my Mission Planning
     And 2 ISR, 3 fighter, and 2 bomber aircraft all home-based at OEPS
     And a pool of unassigned ISR and strike tasks across Kuwait and Iraq
 
+  @functional
   Scenario: Simple regional allocation with unallocated feedback
     When the allocator groups tasks by region and assigns them to suitable aircraft
     Then each assigned group is given to a capable aircraft
@@ -26,6 +27,7 @@ Feature: o-my Mission Planning
     And tasks that cannot be satisfied by any published fix are explicitly reported
     And individual legs are great-circle between consecutive published waypoints (any length)
 
+  @functional
   Scenario: Fuel feasibility check via Route Propagation Service
     Given an aircraft with an initial route and starting fuel
     When the Route Propagation Service computes fuel remaining after each leg using constant burn rate
@@ -40,6 +42,7 @@ Feature: o-my Mission Planning
     And fuel is fully re-propagated
     And a new feasibility result (GO or NO-GO) is returned
 
+  @functional
   Scenario: Final GO routes are exported for o-my-sim
     Given a completed plan cycle with one or more GO routes
     When the planner exports routes for simulation
