@@ -1,0 +1,18 @@
+name: functional
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  functional:
+    name: functional
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package and test deps
+        run: python3 -m pip install -e ".[test]"
+      - name: Run Gherkin functional scenarios
+        run: python3 -m pytest -q --gherkin-terminal-reporter tests/test_functional_bdd.py

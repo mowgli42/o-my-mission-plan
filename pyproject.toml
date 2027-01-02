@@ -15,6 +15,7 @@ dependencies = [
 test = [
     "pytest>=8.0",
     "pytest-asyncio>=0.23",
+    "pytest-bdd>=8.0",
 ]
 
 [build-system]
@@ -33,3 +34,6 @@ entrypoint = "src.omy_mission_plan.app:app"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+markers = [
+    "functional: Gherkin scenarios selected for CI (pytest-bdd)",
+]
